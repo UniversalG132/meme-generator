@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meme Generator (Docker)</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 720px; margin: 30px auto; padding: 0 15px; background: #f4f4f4; }
+    h1 { text-align: center; }
+    .badge { text-align: center; color: #0db7ed; font-weight: bold; margin-bottom: 20px; }
+    form { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input[type=text], input[type=file] { width: 100%; padding: 8px; box-sizing: border-box; margin-top: 4px; }
+    button { margin-top: 18px; padding: 10px 20px; background: #0db7ed; color: #fff; border: 0; border-radius: 4px; cursor: pointer; font-size: 16px; }
+    .error { color: #c00; margin-top: 15px; }
+    .result { text-align: center; margin-top: 25px; }
+    .result img { max-width: 100%; border-radius: 6px; }
+    .result a { display: inline-block; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Meme Generator</h1>
+  <div class="badge">Running in a Docker container</div>
+
+  <form method="post" enctype="multipart/form-data">
+    <label for="image">Slika</label>
+    <input type="file" id="image" name="image" accept="image/*" required>
+
+    <label for="top_text">Zgornji tekst</label>
+    <input type="text" id="top_text" name="top_text" value="{{ top }}">
+
+    <label for="bottom_text">Spodnji tekst</label>
+    <input type="text" id="bottom_text" name="bottom_text" value="{{ bottom }}">
+
+    <button type="submit">Generiraj meme</button>
+  </form>
+
+  {% if error %}
+    <div class="error">{{ error }}</div>
+  {% endif %}
+
+  {% if meme %}
+    <div class="result">
+      <img src="data:image/png;base64,{{ meme }}" alt="Meme">
+      <br>
+      <a href="data:image/png;base64,{{ meme }}" download="meme.png">Prenesi meme</a>
+    </div>
+  {% endif %}
+</body>
+</html>
